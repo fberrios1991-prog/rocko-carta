@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carta ROCKO – La vida sabrosa de</title>
+<meta name="description" content="Carta de ROCKO, comida al paso en Puente Alto. Completos, AS, churrascos, hamburguesas, papas fritas y promos.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+/* Carta de mesón para el celular con la marca del local (negro, amarillo dorado y rojo) */
+:root{
+  --bg:#0d0b09;
+  --surface:#1a1612;
+  --ink:#fff7e8;
+  --muted:#b9a993;
+  --line:#352c22;
+  --ketchup:#e5281c;
+  --mostaza:#ffcb1f;
+  --mostaza-ink:#2a1a00;
+  --promo-bg:#1f1914;
+  --promo-fg:#fff7e8;
+  --display:"Lilita One","Arial Black",Impact,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.hero{padding-block:calc(28px + env(safe-area-inset-top,0px)) 22px;display:flex;flex-direction:column;gap:6px}
+header.hero{align-items:center;text-align:center}
+.logo{font-family:var(--display);font-weight:400;font-size:clamp(76px,24vw,128px);line-height:.85;letter-spacing:.01em;color:var(--mostaza);margin:0;text-shadow:0 3px 0 #b86b00,0 6px 0 var(--ketchup),0 10px 24px rgba(255,180,0,.25)}
+.slogan{display:inline-block;font-family:var(--display);font-size:clamp(20px,6vw,28px);color:var(--mostaza-ink);background:var(--mostaza);padding:4px 16px 6px;border-radius:10px;transform:rotate(-2deg);margin-top:10px;box-shadow:0 3px 0 var(--ketchup)}
+.tag{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:10px}
+
+nav.cats{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.cats .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.cats .wrap::-webkit-scrollbar{display:none}
+nav.cats button{flex:none;font:700 14px/1 var(--body);padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+nav.cats button.on{background:var(--mostaza);color:var(--mostaza-ink);border-color:var(--mostaza)}
+nav.cats button:focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+
+.promos{border:2px solid var(--mostaza);background:var(--promo-bg);color:var(--promo-fg);border-radius:20px;padding:20px 18px;margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.promos h2{font-family:var(--display);font-size:30px;line-height:1;margin:0;color:var(--mostaza);font-weight:400}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pc{background:var(--ketchup);border:0;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.pc:last-child:nth-child(odd){grid-column:1/-1}
+.pc.flash{grid-column:1/-1;background:var(--mostaza);color:var(--mostaza-ink);box-shadow:0 3px 0 var(--ketchup)}
+.pc.flash .q{color:var(--ketchup);text-shadow:none;font-size:17px}
+.pc.flash .p{font-size:34px}
+.pc.flash .w{opacity:1;font-weight:700}
+button.pc{font:inherit;text-align:left;border:0;cursor:pointer;width:100%;-webkit-tap-highlight-color:transparent}
+button.pc:active{transform:scale(.98)}
+button.pc:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pc .tap{margin-top:6px;align-self:flex-start;background:var(--ketchup);color:#fff;font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.shbox{background:var(--surface);color:var(--ink);width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;border-top:3px solid var(--mostaza);padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.shq{font-family:var(--display);color:var(--mostaza);font-size:18px;letter-spacing:.03em}
+.shbox h3{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1;margin:4px 0 14px}
+.shopts{display:flex;flex-direction:column;gap:8px}
+.sho{font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.sho b{font-size:18px;font-weight:800}
+.sho span{font-size:14px;color:var(--muted)}
+.sho.on{border-color:var(--mostaza);background:#2a2212}
+.sho.on b::before{content:"✓ ";color:var(--mostaza)}
+.sho:focus-visible,.shx:focus-visible,.shcall:focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+.shres{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px dashed var(--line);display:flex;flex-direction:column;gap:2px;min-height:52px;justify-content:center}
+.shres .mut{color:var(--muted);font-size:14px}
+.shres .ok{color:var(--mostaza);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.shres b{font-size:16px}
+.shres .shp{font-family:var(--display);font-size:26px;color:var(--mostaza)}
+.shbtns{display:flex;gap:8px;margin-top:12px}
+.shcall{flex:1;text-align:center;text-decoration:none;background:var(--ketchup);color:#fff;font-weight:800;font-size:16px;padding:14px;border-radius:12px}
+.shcall[hidden]{display:none}
+.shx{font:inherit;font-weight:700;cursor:pointer;padding:14px 18px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);margin-left:auto}
+.pc .q{text-shadow:0 1px 0 rgba(0,0,0,.25);font-family:var(--display);font-size:15px;letter-spacing:.03em;color:var(--mostaza)}
+.pc .p{font-family:var(--display);font-size:28px;line-height:1.05}
+.pc .w{font-size:13.5px;opacity:.85;line-height:1.3}
+.promos .fine{font-size:12.5px;opacity:.7;margin:0}
+
+section.cat{padding-block:30px 6px;scroll-margin-top:64px}
+.ch{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--ketchup);padding-bottom:8px;margin-bottom:6px}
+.ch h2{font-family:var(--display);font-weight:400;font-size:32px;line-height:1;margin:0;text-transform:uppercase;color:var(--mostaza)}
+.ch .note{font-size:13px;color:var(--muted);font-weight:600}
+.badge{display:inline-block;background:var(--mostaza);color:var(--mostaza-ink);font-weight:800;font-size:12.5px;padding:4px 9px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{padding:12px 0;border-bottom:1px dashed var(--line);display:flex;flex-direction:column;gap:3px}
+.row{display:flex;align-items:baseline;gap:8px}
+.row .n{font-weight:800;font-size:17px}
+.row .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:12px}
+.row .pr{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.d{font-size:14px;color:var(--muted);line-height:1.35}
+.inc{display:inline-block;margin-top:2px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ff7a5c}
+.sola{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.cmb{flex:none;margin-left:4px;background:var(--ketchup);color:#fff;font-weight:800;font-size:14px;padding:4px 10px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cmbd{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#ff7a5c}
+@media (max-width:380px){.cmb{font-size:12.5px;padding:3px 8px}}
+ul.items li.pi{flex-direction:row;align-items:flex-start;gap:12px}
+.ph{flex:none;width:76px;height:76px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#2c231b,#16110d);border:1px solid var(--line);overflow:hidden}
+.ph svg{display:block;width:100%;height:100%}
+.pb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.row.wc{flex-wrap:wrap;row-gap:4px}
+.row.wc .n{flex-basis:100%}
+.row.wc .dots{display:none}
+@media (max-width:360px){.ph{width:64px;height:64px}}
+.row.wc .sola{font-size:11px}
+.row.wc .cmb{margin-left:0;font-size:13px;padding:3px 9px}
+.opts{font-size:13.5px;color:var(--muted)}
+.opts b{color:var(--ink);font-weight:600}
+
+footer{padding-block:34px 40px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:4px;text-align:center}
+footer .logo{font-size:40px}
+@media (max-width:380px){.pc .p{font-size:24px}.ch h2{font-size:26px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <h1 class="logo">ROCKO</h1>
+  <div class="slogan">La vida sabrosa de</div>
+  <div class="tag">Comida al paso · Puente Alto</div>
+  <a href="tel:+56979628513" style="margin-top:8px;color:var(--mostaza);font-weight:800;font-size:17px;text-decoration:none">Pedidos: +56 9 7962 8513</a>
+</header>
+
+<nav class="cats" aria-label="Categorías"><div class="wrap" id="nav"></div></nav>
+
+<main class="wrap">
+  <section class="promos" id="promos" aria-labelledby="promos-t">
+    <h2 id="promos-t">PROMOS</h2>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="fine">Puedes mezclar variedades dentro de cada promo.</p>
+  </section>
+  <div id="menu"></div>
+</main>
+
+<div class="sheet" id="sheet" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="sht" id="shbody"></div></div>
+
+<footer class="wrap">
+  <div class="logo" style="font-size:44px">ROCKO</div>
+  <div class="slogan" style="font-size:18px;align-self:center">La vida sabrosa de</div>
+  <div style="margin-top:12px">Av. Ejército Libertador 623, Puente Alto</div>
+  <div>Pedidos: <a href="tel:+56979628513" style="color:var(--mostaza);font-weight:800;text-decoration:none">+56 9 7962 8513</a></div>
+  <div>Precios en pesos chilenos, IVA incluido.</div>
+</footer>
+
+<script>
+/* Variedades que se eligen al tocar cada Promo Flash */
+const FO={
+  completo:[['Italiano','Tomate, palta, mayo'],['Completo','Tomate, americana, chucrut, mayo'],['Dinámico','Tomate, palta, americana, chucrut, mayo']],
+  churrasco:[['Italiano','Tomate, palta, mayo'],['Chacarero','Tomate, poroto verde, ají, mayo'],['Barros Luco','Queso'],['Brasilero','Palta, queso, mayo']],
+  handroll:[['Teriyaki','Cebollín, queso crema, pollo, salsa teriyaki'],['Soya','Cebollín, queso crema, pollo, salsa soya'],['Acevichada','Cebollín, queso crema, pollo, salsa acevichada']]
+};
+const PROMOS=[
+  {q:'⚡ PROMO FLASH 1 (para servir)',p:'$2.700',w:'1 Completo (Italiano, Completo o Dinámico) + 1 bebida Express',flash:true,ask:'¿Qué completo quieres?',base:'Completo',opts:FO.completo,plus:'+ 1 bebida Express'},
+  {q:'⚡ PROMO FLASH 2 (para servir)',p:'$5.400',w:'1 Churrasco (Italiano, Chacarero, Barros Luco o Brasilero) + 1 bebida Express',flash:true,ask:'¿Qué churrasco quieres?',base:'Churrasco',opts:FO.churrasco,plus:'+ 1 bebida Express'},
+  {q:'⚡ PROMO FLASH 3 (para servir)',p:'$4.000',w:'1 Handroll de Pollo (salsa teriyaki, soya o acevichada) + 1 bebida Express',flash:true,ask:'¿Con qué salsa quieres tu handroll?',base:'Handroll de Pollo salsa',opts:FO.handroll,plus:'+ 1 bebida Express'},
+  {q:'⚡ PROMO FLASH 4 (para servir)',p:'$6.400',w:'1 Churrasco (Italiano, Chacarero, Barros Luco o Brasilero) + papas fritas chicas + 1 bebida Express',flash:true,ask:'¿Qué churrasco quieres?',base:'Churrasco',opts:FO.churrasco,plus:'+ papas fritas chicas + 1 bebida Express'},
+  {q:'2 Churrascos',p:'$8.000',w:'Italiano, Chacarero, Barros Luco o Brasilero'},
+  {q:'2 AS',p:'$7.500',w:'Italiano, Chacarero, Barros Luco, Brasilero, Dinámico, Completo o Tomate Mayo'},
+  {q:'2 Completos',p:'$4.000',w:'Italiano, Completo o Dinámico'},
+  {q:'2 Hot Dogs',p:'$2.400',w:'Con mayo'},
+  {q:'2 Tomate Mayo',p:'$3.400',w:'Completo tomate mayo'},
+  {q:'2 Completos XL',p:'$6.500',w:'23 cm · Italiano XL, Completo XL o Dinámico XL'},
+  {q:'2 AS XL',p:'$11.000',w:'23 cm · Italiano, Chacarero, Barros Luco, Brasilero, Dinámico, Completo o Tomate Mayo'},
+  {q:'3 Handrolls',p:'$9.000',w:'De pollo, con la salsa que quieras'},
+  {q:'5 Empanadas',p:'$1.300',w:'De queso'},
+  {q:'3 Nuggets',p:'$1.000',w:'Nuggets de pollo'},
+  {q:'3 Filetitos de Pollo',p:'$1.300',w:'Filetitos de pollo'},
+  {q:'2 Combos Rocko Queso',p:'$12.000',w:'Con papa chica y jugo Kapo o bebida Express'},
+  {q:'2 Combos Big Rocko, Rocko Clásica o Rocko Oklahoma',p:'$13.000',w:'Se pueden mezclar · con papa chica y jugo Kapo o bebida Express'},
+  {q:'2 Combos Rocko Tocino',p:'$14.000',w:'Con papa chica y jugo Kapo o bebida Express'}
+];
+const MENU=[
+  {id:'hamburguesas',t:'Hamburguesas',note:'Pan de papa · carne de 130 g · precio de la hamburguesa sola, o pídela en combo con papa chica y bebida · ¡Cualquiera la puedes pedir DOBLE por +$2.000!',items:[
+    ['Rocko Queso','Pan de papa, hamburguesa 130 g, doble queso cheddar, pepinillos, salsa de la casa',4900,'2 combos × $12.000',null,[6500,'papa chica']],
+    ['Big Rocko','Pan de papa, hamburguesa especial, doble queso cheddar, lechuga, pepinillo, cebolla picada, salsa de la casa',5300,'2 combos × $13.000',null,[6900,'papa chica']],
+    ['Rocko Clásica','Pan de papa, hamburguesa 130 g, doble queso cheddar, aros de cebolla, tomate, lechuga, mayo, salsa de la casa',5300,'2 combos × $13.000',null,[6900,'papa chica']],
+    ['Rocko Oklahoma','Pan de papa, hamburguesa 130 g, doble queso cheddar, cebolla caramelizada, pepinillos, salsa de la casa',5300,'2 combos × $13.000',null,[6900,'papa chica']],
+    ['Rocko Tocino','Pan de papa, hamburguesa 130 g, doble queso cheddar, tocino, salsa BBQ, salsa de la casa',5900,'2 combos × $14.000',null,[7500,'papa chica']]]},
+  {id:'papas',t:'Papas Fritas',note:'¿Las quieres como salchipapas? +$500 en chica, mediana, grande o familiar',items:[
+    ['Chica','180 g',1300],['Mediana','300 g',2000],['Grande','450 g',2800],['Familiar','900 g',5500],
+    ['Papas Supremas','450 g de papas fritas, carne, salsa cheddar, tocino, cebolla caramelizada, tomate, cebollín',8500],
+    ['Papas Rocko','450 g de papas fritas, carne, salsa cheddar, tomate, cebollín',6500],
+    ['Chorrillana','450 g de papas fritas, longaniza, carne, cebolla, 2 huevos fritos',8500]]},
+  {id:'completos',t:'Completos',note:'Tomate en cubo',items:[
+    ['Italiano','Tomate, palta, mayo',2200,'2 × $4.000'],
+    ['Completo','Tomate, americana, chucrut, mayo',2200,'2 × $4.000'],
+    ['Dinámico','Tomate, palta, americana, chucrut, mayo',2200,'2 × $4.000'],
+    ['Tomate Mayo','Tomate, mayo',1800,'2 × $3.400'],
+    ['Hot Dog','Mayo',1300,'2 × $2.400']]},
+  {id:'completosxl',t:'Completos XL',note:'23 cm de largo · tomate en cubo',items:[
+    ['Italiano XL','Tomate, palta, mayo',3400,'2 × $6.500'],
+    ['Completo XL','Tomate, americana, chucrut, mayo',3400,'2 × $6.500'],
+    ['Dinámico XL','Tomate, palta, americana, chucrut, mayo',3400,'2 × $6.500']]},
+  {id:'as',t:'AS',note:'Tomate en cubo',items:[
+    ['Italiano','Tomate, palta, mayo',3900,'2 × $7.500'],
+    ['Chacarero','Tomate, poroto verde, ají, mayo',3900,'2 × $7.500'],
+    ['Barros Luco','Queso',3900,'2 × $7.500'],
+    ['Brasilero','Palta, queso, mayo',3900,'2 × $7.500'],
+    ['Dinámico','Tomate, palta, americana, chucrut, mayo',3900,'2 × $7.500'],
+    ['Completo','Tomate, americana, chucrut, mayo',3900,'2 × $7.500'],
+    ['Tomate Mayo','Tomate, mayo',3900,'2 × $7.500']]},
+  {id:'asxl',t:'AS XL',note:'23 cm de largo · tomate en cubo',items:[
+    ['Italiano XL','Tomate, palta, mayo',5900,'2 × $11.000'],
+    ['Chacarero XL','Tomate, poroto verde, ají, mayo',5900,'2 × $11.000'],
+    ['Barros Luco XL','Queso',5900,'2 × $11.000'],
+    ['Brasilero XL','Palta, queso, mayo',5900,'2 × $11.000'],
+    ['Dinámico XL','Tomate, palta, americana, chucrut, mayo',5900,'2 × $11.000'],
+    ['Completo XL','Tomate, americana, chucrut, mayo',5900,'2 × $11.000'],
+    ['Tomate Mayo XL','Tomate, mayo',5900,'2 × $11.000']]},
+  {id:'churrascos',t:'Churrascos',note:'Tomate en rodaja',items:[
+    ['Italiano','Tomate, palta, mayo',4400,'2 × $8.000'],
+    ['Chacarero','Tomate, poroto verde, ají, mayo',4400,'2 × $8.000'],
+    ['Churrasco Barros Luco','Queso',4400,'2 × $8.000'],
+    ['Brasilero','Palta, queso, mayo',4400,'2 × $8.000']]},
+  {id:'handrolls',t:'Handrolls',items:[
+    ['Handroll de Pollo','Cebollín, queso crema, pollo · salsa teriyaki, soya o acevichada',3500,'3 × $9.000']]},
+  {id:'empanadas',t:'Agregados',note:'Empanadas: 5 por $1.300 · Filetitos: 3 por $1.300 · Nuggets: 3 por $1.000',items:[
+    ['Empanadas de queso','5 unidades',1300],
+    ['Nuggets','3 unidades',1000],
+    ['Filetitos de Pollo','3 unidades',1300]]},
+  {id:'bebidas',t:'Bebidas',items:[
+    ['Express','Coca-Cola, Coca-Cola Zero, Fanta, Sprite, Pepsi, Pepsi Zero, Kem Piña, Limón Soda',700],
+    ['Lata','Coca-Cola, Coca-Cola Zero, Fanta, Fanta Zero, Fanta Halloween, Sprite, Sprite Zero, Pepsi, Pepsi Zero, Kem Piña, Limón Soda',1200],
+    ['Energéticas','Monster, Gatorade, Powerade',2000],
+    ['Jugos','Kapo, Andina del Valle',500],
+    ['Jugo Watts','',1300],
+    ['Bebida 1,25 L','Coca-Cola, Coca-Cola Zero, Sprite, Fanta Zero, Pepsi, Pepsi Zero, Kem Piña, Limón Soda',1800],
+    ['Bebida 1,5 L','Coca-Cola, Coca-Cola Zero, Sprite, Fanta Zero, Pepsi, Pepsi Zero, Kem Piña, Limón Soda',2300],
+    ['Bebida 3 L','Coca-Cola, Coca-Cola Zero, Pepsi, Pepsi Zero, Kem Piña, Limón Soda',3300],
+    ['Agua 500 ml','Con gas o sin gas',800],
+    ['Té','Taza de té',800],
+    ['Café','Taza de café',800]]}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=n=>'$'+n.toLocaleString('es-CL');
+/* ===== Dibujos de los productos (SVG hechos a mano, colores de la marca) ===== */
+const C={bun:'#E8A33D',bunD:'#B9741F',bunL:'#F6C66E',pbun:'#F4C84A',pbunD:'#D39A1C',saus:'#C2452D',sausD:'#8E2A18',tom:'#E5281C',tomL:'#FF6A4D',palta:'#7DB343',paltaD:'#4E7D24',mayo:'#FFF6DC',amer:'#D9C27A',chu:'#EFE3A6',poro:'#4F9A34',aji:'#F2662B',queso:'#FFCB1F',quesoD:'#E0A800',meat:'#6B3A22',meatD:'#4A2414',meatL:'#8C5232',lech:'#8BC34A',lechD:'#5E9631',onion:'#F3E4C2',pick:'#7A9A3A',bacon:'#B5452F',baconL:'#F0B9A3',caram:'#A35A1C',fry:'#FFC93C',fryD:'#E39B12',red:'#E5281C',redD:'#A8170E',sauce:'#F08A3C'};
+const shadow=(cx=50,cy=88,rx=34,ry=4)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#000" opacity=".35"/>`;
+const svg=(label,body)=>`<svg viewBox="0 0 100 100" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+const has=(d,re)=>re.test(d||'');
+const normP=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+
+/* Completos: vista lateral del pan con la vienesa y los ingredientes encima */
+function dHotdog(d,meat){
+  const t=k=>has(d,k);let s=shadow(50,82,40,4);
+  s+=`<rect x="6" y="50" width="88" height="26" rx="13" fill="${C.bunD}"/><rect x="8" y="48" width="84" height="22" rx="11" fill="${C.bun}"/>`;
+  if(meat){s+=`<rect x="8" y="45" width="84" height="10" rx="5" fill="${C.meatD}"/>`;for(let i=0;i<8;i++)s+=`<path d="M${10+i*10} 50 q5 -7 11 -2" stroke="${i%2?C.meat:C.meatL}" stroke-width="5" fill="none" stroke-linecap="round"/>`}
+  else s+=`<rect x="3" y="44" width="94" height="12" rx="6" fill="${C.saus}"/><rect x="6" y="46" width="70" height="3" rx="1.5" fill="#E46A50" opacity=".7"/>`;
+  if(t(/queso/i))s+=`<path d="M10 45 H90 V47 L84 47 L81 53 L78 47 L56 47 L53 54 L50 47 L28 47 L25 52 L22 47 H10 Z" fill="${C.queso}"/>`;
+  if(t(/chucrut/i))for(let i=0;i<9;i++)s+=`<path d="M${16+i*8} 44 q3 -6 7 -2" stroke="${C.chu}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  if(t(/americana/i))s+=`<path d="M14 43 Q30 37 50 42 T86 42" stroke="${C.amer}" stroke-width="5" fill="none" stroke-linecap="round"/>`+[20,34,48,62,76].map(x=>`<circle cx="${x}" cy="41" r="1.2" fill="${C.poro}"/>`).join('');
+  if(t(/palta/i))s+=`<path d="M12 42 Q18 32 28 37 Q36 31 46 36 Q56 30 64 36 Q74 31 82 37 Q90 36 88 43 Z" fill="${C.palta}"/><path d="M18 39 Q30 34 42 38 Q56 33 70 38" stroke="#A6D16A" stroke-width="1.6" fill="none"/>`;
+  if(t(/poroto/i))for(let i=0;i<8;i++)s+=`<rect x="${14+i*9.5}" y="${38+(i%2)*3}" width="9" height="3.6" rx="1.8" fill="${i%2?C.poro:'#6DB84A'}" transform="rotate(${i%2?10:-10} ${18+i*9.5} ${40})"/>`;
+  if(t(/ají|aji/i))[16,28,40,52,64,76,86].forEach((x,i)=>s+=`<circle cx="${x}" cy="${37+(i%2)*3}" r="1.7" fill="${C.aji}"/>`);
+  if(t(/tomate/i))[[18,35],[30,32],[42,36],[54,32],[66,35],[78,33],[24,39],[60,39],[48,31],[72,38]].forEach(([x,y])=>s+=`<rect x="${x}" y="${y}" width="6" height="6" rx="1.2" fill="${C.tom}" transform="rotate(${(x*7)%30-15} ${x+3} ${y+3})"/>`);
+  if(t(/mayo/i))s+=`<path d="M12 33 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5" stroke="${C.mayo}" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+  return s;
+}
+
+/* AS y churrascos: sándwich de lado, capas apiladas */
+function dSandwich(d,churr){
+  const t=k=>has(d,k);let s=shadow(50,88,38,4),y=80;
+  s+=`<path d="M14 ${y-10} H86 Q88 ${y} 78 ${y+2} H22 Q12 ${y} 14 ${y-10} Z" fill="${C.bun}"/><path d="M16 ${y-2} H84" stroke="${C.bunD}" stroke-width="2"/>`;y-=10;
+  if(churr)s+=`<path d="M10 ${y} Q20 ${y-7} 30 ${y-3} Q42 ${y-8} 54 ${y-3} Q66 ${y-8} 78 ${y-3} Q88 ${y-6} 90 ${y} Z" fill="${C.meatD}"/><path d="M12 ${y-2} Q30 ${y-6} 50 ${y-3} T88 ${y-2}" stroke="${C.meatL}" stroke-width="1.5" fill="none"/>`;
+  else for(let i=0;i<6;i++)s+=`<path d="M${12+i*13} ${y} q6 -8 13 -2" stroke="${i%2?C.meat:C.meatL}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  y-=6;
+  if(t(/queso/i)){s+=`<path d="M12 ${y} H88 V${y+3} L80 ${y+3} L77 ${y+8} L73 ${y+3} L52 ${y+3} L49 ${y+9} L45 ${y+3} L26 ${y+3} L23 ${y+7} L20 ${y+3} H12 Z" fill="${C.queso}"/>`;y-=3}
+  if(t(/chucrut/i)){for(let i=0;i<9;i++)s+=`<path d="M${14+i*8} ${y} q3 -5 7 -1" stroke="${C.chu}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;y-=3}
+  if(t(/americana/i)){s+=`<path d="M12 ${y} Q30 ${y-5} 50 ${y-1} T88 ${y-1}" stroke="${C.amer}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;y-=4}
+  if(t(/palta/i)){s+=`<path d="M12 ${y+1} Q20 ${y-6} 32 ${y-2} Q44 ${y-7} 56 ${y-2} Q70 ${y-7} 80 ${y-2} Q88 ${y-3} 88 ${y+1} Z" fill="${C.palta}"/>`;y-=4}
+  if(t(/poroto/i)){for(let i=0;i<8;i++)s+=`<rect x="${13+i*9.5}" y="${y-4}" width="9" height="3.6" rx="1.8" fill="${i%2?C.poro:'#6DB84A'}" transform="rotate(${i%2?8:-8} ${17+i*9.5} ${y-2})"/>`;y-=4}
+  if(t(/tomate/i)){
+    if(churr)for(let i=0;i<4;i++)s+=`<path d="M${12+i*19} ${y} a9.5 5 0 0 1 19 0 Z" fill="${C.tom}"/><path d="M${15+i*19} ${y-1.5} a6.5 3 0 0 1 13 0" stroke="${C.tomL}" stroke-width="1.2" fill="none"/>`;
+    else [16,26,36,46,56,66,76,21,41,61,81].forEach((x,i)=>s+=`<rect x="${x-3}" y="${y-(i>6?9:5)}" width="6" height="6" rx="1.2" fill="${C.tom}"/>`);
+    y-=churr?5:7}
+  if(t(/ají|aji/i))[18,30,44,58,70,82].forEach(x=>s+=`<circle cx="${x}" cy="${y-1}" r="1.6" fill="${C.aji}"/>`);
+  if(t(/mayo/i))s+=`<path d="M14 ${y-1} Q22 ${y-5} 30 ${y-1} T46 ${y-1} T62 ${y-1} T78 ${y-1} T88 ${y-2}" stroke="${C.mayo}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  y-=2;
+  s+=`<path d="M12 ${y} Q12 ${y-17} 50 ${y-18} Q88 ${y-17} 88 ${y} Z" fill="${C.bun}"/><path d="M24 ${y-8} Q36 ${y-14} 50 ${y-14}" stroke="${C.bunL}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  return s;
+}
+
+/* Hamburguesas: capas según los ingredientes */
+function burgerBody(d,o={}){
+  const t=k=>has(d,k);let s='',y=86;
+  const potato=t(/pan de papa/i),B=potato?C.pbun:C.bun,BD=potato?C.pbunD:C.bunD;
+  const patties=t(/2 carnes|doble carne|2 hamburguesas/i)?2:1;
+  let cheese=1;const m=(d||'').match(/(\d)\s*queso/i);if(m)cheese=+m[1];else if(t(/doble queso/i))cheese=2;else if(!t(/queso/i))cheese=0;
+  const perPatty=Math.max(0,Math.round(cheese/patties));
+  s+=`<path d="M16 ${y-9} H84 Q86 ${y} 76 ${y+1} H24 Q14 ${y} 16 ${y-9} Z" fill="${B}"/>`;y-=9;
+  if(t(/lechuga/i)){s+=`<path d="M12 ${y+1} q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 V${y+3} H12 Z" fill="${C.lech}"/>`;y-=3}
+  for(let p=0;p<patties;p++){
+    const h=o.smash?6:8;
+    if(o.smash)s+=`<path d="M12 ${y} L15 ${y-h} L20 ${y-h-1} L28 ${y-h} L36 ${y-h-1} L50 ${y-h} L64 ${y-h-1} L72 ${y-h} L80 ${y-h-1} L85 ${y-h} L88 ${y} Z" fill="${C.meat}"/>`;
+    else s+=`<rect x="14" y="${y-h}" width="72" height="${h}" rx="${h/2}" fill="${C.meat}"/>`;
+    s+=`<path d="M20 ${y-h+2.5} H80" stroke="${C.meatL}" stroke-width="1.3" stroke-dasharray="4 3"/>`;y-=h;
+    for(let c=0;c<perPatty;c++){s+=`<path d="M14 ${y} H86 L82 ${y+6} L79 ${y} L60 ${y} L56 ${y+8} L52 ${y} L32 ${y} L28 ${y+6} L25 ${y} Z" fill="${c%2?C.quesoD:C.queso}"/><rect x="14" y="${y-2.6}" width="72" height="2.8" rx="1" fill="${c%2?C.quesoD:C.queso}"/>`;y-=2.6}
+  }
+  if(t(/tocino/i)){for(let i=0;i<2;i++)s+=`<path d="M${14+i*36} ${y-1} q5 -5 10 0 t10 0 t10 0 t6 -1" stroke="${C.bacon}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${15+i*36} ${y-2} q5 -5 10 0 t10 0 t10 0" stroke="${C.baconL}" stroke-width="1" fill="none"/>`;y-=4}
+  if(t(/caramelizada/i)){for(let i=0;i<10;i++)s+=`<path d="M${14+i*7} ${y} q3 -5 7 -1" stroke="${i%2?C.caram:'#C9772B'}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;y-=4}
+  if(t(/pepinillo/i)){[24,42,60,76].forEach(x=>s+=`<ellipse cx="${x}" cy="${y-1.5}" rx="6" ry="2" fill="${C.pick}"/><ellipse cx="${x}" cy="${y-1.5}" rx="3.5" ry="1" fill="#A9C26A"/>`);y-=3}
+  if(t(/tomate/i)){s+=`<rect x="16" y="${y-4}" width="68" height="4.5" rx="2.2" fill="${C.tom}"/><path d="M22 ${y-2.5} H78" stroke="${C.tomL}" stroke-width="1" stroke-dasharray="5 4"/>`;y-=4.5}
+  if(t(/palta/i)){s+=`<path d="M14 ${y} Q24 ${y-7} 36 ${y-3} Q48 ${y-8} 60 ${y-3} Q72 ${y-7} 86 ${y} Z" fill="${C.palta}"/>`;y-=4}
+  if(t(/aros de cebolla/i)){[26,42,58,74].forEach(x=>s+=`<ellipse cx="${x}" cy="${y-2}" rx="7" ry="2.6" fill="none" stroke="${C.onion}" stroke-width="2"/>`);y-=3}
+  if(t(/salsa|mayo/i)){s+=`<path d="M16 ${y} Q24 ${y-4} 32 ${y} T48 ${y} T64 ${y} T80 ${y} T86 ${y-1}" stroke="${t(/salsa/i)?C.sauce:C.mayo}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;y-=2}
+  y-=1;
+  s+=`<path d="M14 ${y} Q14 ${y-20} 50 ${y-21} Q86 ${y-20} 86 ${y} Z" fill="${B}"/><path d="M14 ${y} H86" stroke="${BD}" stroke-width="2"/>`;
+  if(potato)s+=`<path d="M24 ${y-10} Q34 ${y-17} 50 ${y-17}" stroke="#FFE58A" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  else [[30,y-11],[42,y-15],[56,y-16],[68,y-11],[50,y-9],[36,y-6],[62,y-6]].forEach(([x,yy])=>s+=`<ellipse cx="${x}" cy="${yy}" rx="2" ry="1.1" fill="#FFF3D6"/>`);
+  return s;
+}
+function dBurger(d,o={}){
+  if(!o.combo)return shadow(50,86,36,4)+burgerBody(d,o);
+  let s=shadow(50,88,44,4);
+  s+=`<g transform="translate(60 18)">${friesBody(.62)}</g>`;
+  s+=`<g transform="translate(4 30)"><path d="M2 4 H24 L21 46 H5 Z" fill="${C.red}"/><path d="M4 18 H22 L21.3 28 H4.7 Z" fill="#fff" opacity=".9"/><rect x="0" y="0" width="26" height="6" rx="2" fill="#f1f1f1"/><rect x="15" y="-12" width="3" height="14" rx="1.5" fill="#fff"/></g>`;
+  s+=`<g transform="translate(14 26) scale(.72)">${burgerBody(d,o)}</g>`;
+  return s;
+}
+
+/* Papas fritas */
+function friesBody(k=1){
+  let s='';const sticks=[[14,10],[20,4],[26,0],[32,6],[38,-2],[44,3],[50,-1],[56,5],[62,1],[68,8],[24,12],[40,10],[54,11]];
+  sticks.forEach(([x,y],i)=>s+=`<rect x="${x*k}" y="${(y+6)*k}" width="${7*k}" height="${44*k}" rx="${1.5*k}" fill="${i%3?C.fry:C.fryD}" transform="rotate(${(i%2?6:-6)} ${(x+3.5)*k} ${(y+30)*k})"/>`);
+  s+=`<path d="M${10*k} ${34*k} H${78*k} L${70*k} ${86*k} H${18*k} Z" fill="${C.red}"/><path d="M${10*k} ${34*k} Q${44*k} ${46*k} ${78*k} ${34*k}" fill="${C.redD}"/><rect x="${14*k}" y="${62*k}" width="${60*k}" height="${5*k}" fill="${C.redD}" opacity=".6"/>`;
+  return s;
+}
+function dFries(size){const k={s:.78,m:.9,l:1.02}[size]||.9;return shadow(50,90,30*k+6,4)+`<g transform="translate(${50-44*k} ${92-90*k})">${friesBody(k)}</g>`}
+function dLoaded(d){
+  const t=k=>has(d,k);let s=shadow(50,88,42,4);
+  s+=`<path d="M8 58 H92 L84 82 H16 Z" fill="${C.red}"/><path d="M8 58 H92 V62 H8 Z" fill="${C.redD}"/>`;
+  for(let i=0;i<16;i++){const x=12+(i*5.1)%74,y=40+((i*13)%14);s+=`<rect x="${x}" y="${y}" width="6" height="22" rx="1.5" fill="${i%3?C.fry:C.fryD}" transform="rotate(${(i*37)%70-35} ${x+3} ${y+11})"/>`}
+  if(t(/cheddar/i))s+=`<path d="M16 50 Q26 42 34 50 T52 48 T70 50 T86 48" stroke="${C.queso}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M22 56 Q32 50 42 56 T62 54 T80 56" stroke="#F5B400" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  if(t(/carne/i))[[22,46],[34,42],[48,45],[60,41],[72,46],[40,52],[66,52],[28,52]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="3" fill="${C.meat}"/>`);
+  if(t(/tocino/i))[[26,40],[54,38],[76,42]].forEach(([x,y])=>s+=`<path d="M${x} ${y} q3 -3 6 0 t6 0" stroke="${C.bacon}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`);
+  if(t(/caramelizada/i))[[38,38],[64,36],[18,44],[84,44]].forEach(([x,y])=>s+=`<path d="M${x} ${y} q3 -4 6 -1" stroke="${C.caram}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`);
+  if(t(/tomate/i))[[30,38],[46,36],[58,44],[70,38],[20,48],[82,50]].forEach(([x,y])=>s+=`<rect x="${x}" y="${y}" width="5" height="5" rx="1" fill="${C.tom}"/>`);
+  if(t(/longaniza/i))[[24,44],[46,40],[66,45],[80,40]].forEach(([x,y])=>s+=`<ellipse cx="${x}" cy="${y}" rx="5" ry="3.2" fill="#9B2C1E"/><ellipse cx="${x}" cy="${y}" rx="3" ry="1.8" fill="#C2452D"/>`);
+  if(t(/cebolla,|cebolla$/i))[[32,38],[56,36],[74,48],[18,48]].forEach(([x,y])=>s+=`<path d="M${x} ${y} q3 -4 7 -1" stroke="#F3E4C2" stroke-width="2.4" fill="none" stroke-linecap="round"/>`);
+  if(t(/huevo/i))[[34,36],[62,34]].forEach(([x,y])=>s+=`<path d="M${x-11} ${y} q2 -9 11 -8 q10 -1 11 7 q1 8 -11 8 q-12 1 -11 -7 Z" fill="#FFFDF6"/><circle cx="${x}" cy="${y}" r="4.6" fill="#FFB31F"/><circle cx="${x-1.3}" cy="${y-1.3}" r="1.3" fill="#FFE08A"/>`);
+  if(t(/cebollín|cebollin/i))[[26,44],[36,47],[52,40],[62,47],[74,42],[44,43],[80,46],[18,50]].forEach(([x,y],i)=>s+=`<rect x="${x}" y="${y}" width="4" height="2" rx="1" fill="${i%2?'#5BB450':'#2E8B3E'}"/>`);
+  return s;
+}
+
+/* Handroll de pollo */
+function dHandroll(){
+  return `<defs><pattern id="hrchk" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="4" fill="#E5281C"/><rect x="4" y="4" width="4" height="4" fill="#E5281C"/></pattern></defs><ellipse cx="54" cy="86" rx="40" ry="4" fill="#000" opacity=".35"/><g transform="translate(-3 0) rotate(-14 50 55)"><path d="M32 30 H86 Q98 30 98 55 Q98 80 86 80 H32 Z" fill="#C98A35"/><path d="M34 33 H84" stroke="#E8B25A" stroke-width="3" stroke-linecap="round" opacity=".8"/><g fill="#A86A22"><circle cx="44" cy="40" r=".9"/><circle cx="52" cy="72" r=".9"/><circle cx="48" cy="58" r=".8"/><circle cx="58" cy="46" r=".9"/></g><g fill="#3E8E3A"><rect x="46" y="36" width="2.4" height="1.2" rx=".6"/><rect x="55" y="64" width="2.4" height="1.2" rx=".6"/></g><path d="M62 29 H86 Q99 29 99 55 Q99 81 86 81 H62 Z" fill="url(#hrchk)" stroke="#A8170E" stroke-width=".8"/><path d="M62 29 V81" stroke="#fff" stroke-width="1.6"/><ellipse cx="33" cy="55" rx="24" ry="26" fill="#C98A35"/><ellipse cx="33" cy="55" rx="21.5" ry="23.5" fill="#B87A2C"/><ellipse cx="33" cy="55" rx="20" ry="22" fill="#F4EFE4"/><g fill="#fff"><circle cx="20" cy="44" r="1.2"/><circle cx="46" cy="48" r="1.2"/><circle cx="24" cy="70" r="1.2"/><circle cx="44" cy="68" r="1.1"/><circle cx="33" cy="36" r="1.1"/></g><ellipse cx="33" cy="55" rx="15.5" ry="17" fill="#16231C"/><path d="M33 40 C45 40 49 49 48.5 56" fill="none" stroke="#16231C" stroke-width="2.6" stroke-linecap="round"/><path d="M21 52 Q22 45 29 46 Q34 48 34 55 Q34 66 28 67 Q21 66 21 58 Z" fill="#E7BE8E" stroke="#C99560" stroke-width=".8"/><path d="M23 51 L32 52 M22 56 L33 57 M23 61 L32 61" stroke="#C99560" stroke-width="1"/><path d="M33 43 Q44 42 46 50 Q46 57 39 57 Q34 56 33 50 Z" fill="#FFFDF6"/><path d="M34 58 Q44 57 45 62 Q43 69 35 68 Q33 63 34 58 Z" fill="#2F7A33"/><g fill="#6CC062"><rect x="36" y="60" width="3" height="1.2" rx=".6"/><rect x="40" y="63" width="3" height="1.2" rx=".6"/><rect x="37" y="65" width="2.4" height="1.1" rx=".5"/></g></g>`;
+}
+
+/* Empanadas de queso */
+function dEmpanadas(){
+  let s=shadow(50,86,38,4);
+  const one=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-22 6 Q-22 -18 0 -18 Q22 -18 22 6 Z" fill="#E3A447"/><path d="M-20 4 Q-18 -14 0 -15 Q16 -14 20 4" fill="none" stroke="#F5C977" stroke-width="2.5"/><path d="M-22 6 H22" stroke="#B9741F" stroke-width="3" stroke-dasharray="3 3"/></g>`;
+  s+=one(27,74,-8)+one(73,74,8)+one(50,48,0);
+  return s;
+}
+
+/* Nuggets */
+function dNuggets(){
+  let s=shadow(50,86,36,4);
+  const one=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-15 -4 Q-14 -15 -2 -14 Q12 -16 15 -5 Q18 8 6 12 Q-6 15 -13 8 Q-18 3 -15 -4 Z" fill="#D89A3E"/><path d="M-10 -8 Q-2 -12 8 -9" stroke="#F2C46E" stroke-width="2.5" fill="none" stroke-linecap="round"/><g fill="#B5762A"><circle cx="-6" cy="2" r="1.1"/><circle cx="4" cy="5" r="1.1"/><circle cx="7" cy="-3" r=".9"/><circle cx="-2" cy="8" r=".9"/></g></g>`;
+  s+=one(28,70,-10)+one(70,70,14)+one(50,46,4);
+  return s;
+}
+/* Filetitos de pollo */
+function dFiletitos(){
+  let s=shadow(50,86,38,4);
+  const one=(y,r)=>`<g transform="rotate(${r} 50 ${y})"><path d="M12 ${y-6} Q16 ${y-11} 30 ${y-9} Q50 ${y-12} 70 ${y-8} Q88 ${y-9} 90 ${y-1} Q88 ${y+7} 70 ${y+6} Q50 ${y+9} 30 ${y+6} Q14 ${y+7} 11 ${y} Z" fill="#D89A3E"/><path d="M20 ${y-5} Q46 ${y-9} 80 ${y-5}" stroke="#F2C46E" stroke-width="2.5" fill="none" stroke-linecap="round"/><g fill="#B5762A"><circle cx="28" cy="${y+1}" r="1"/><circle cx="46" cy="${y+3}" r="1"/><circle cx="62" cy="${y}" r="1"/><circle cx="78" cy="${y+2}" r="1"/></g></g>`;
+  s+=one(74,4)+one(56,-6)+one(38,3);
+  return s;
+}
+
+/* Bebidas (genéricas, sin marcas) */
+const can=(x,y,w,h,col,band)=>`<g transform="translate(${x} ${y})"><rect x="0" y="4" width="${w}" height="${h}" rx="4" fill="${col}"/><rect x="2" y="0" width="${w-4}" height="7" rx="3" fill="#D9D9D9"/><rect x="2" y="${h}" width="${w-4}" height="5" rx="2.5" fill="#BDBDBD"/><rect x="0" y="${h*.42}" width="${w}" height="${h*.2}" fill="${band}"/><rect x="4" y="10" width="3" height="${h-14}" rx="1.5" fill="#fff" opacity=".25"/></g>`;
+const bottle=(x,y,w,h,liq,label,cap)=>`<g transform="translate(${x} ${y})"><rect x="${w*.36}" y="0" width="${w*.28}" height="7" rx="1.5" fill="${cap}"/><path d="M${w*.38} 7 H${w*.62} Q${w*.66} ${h*.18} ${w} ${h*.3} V${h-5} Q${w} ${h} ${w-5} ${h} H5 Q0 ${h} 0 ${h-5} V${h*.3} Q${w*.34} ${h*.18} ${w*.38} 7 Z" fill="${liq}"/><rect x="0" y="${h*.45}" width="${w}" height="${h*.22}" fill="${label}"/><rect x="4" y="${h*.3}" width="3" height="${h*.55}" rx="1.5" fill="#fff" opacity=".25"/></g>`;
+function dDrink(name,d){
+  const n=normP(name);let s=shadow(50,90,26,3);
+  if(n.includes('express'))return s+can(22,52,22,32,C.red,C.queso)+can(52,52,22,32,'#2E9E4F',C.queso);
+  if(n.includes('lata'))return s+can(18,34,26,48,C.red,C.queso)+can(48,30,26,52,'#F28C28',C.queso)+can(70,40,18,42,'#2E9E4F','#fff');
+  if(n.includes('energet'))return s+can(33,24,34,60,'#1F3F8F','#1F3F8F')+`<path d="M54 36 L40 58 H50 L44 78 L62 52 H52 Z" fill="${C.queso}"/>`;
+  if(n.includes('jugo'))return s+`<g transform="translate(32 36)"><rect x="0" y="8" width="36" height="46" rx="4" fill="#F28C28"/><rect x="0" y="22" width="36" height="16" fill="#FFD27A"/><circle cx="18" cy="30" r="5" fill="#E5281C"/><path d="M6 8 L18 0 L30 8 Z" fill="#E07A18"/><rect x="24" y="-12" width="3" height="16" rx="1.5" fill="#fff" transform="rotate(12 25 0)"/></g>`;
+  if(n.includes('3 l'))return s+bottle(30,8,40,80,'#3A1E14',C.queso,C.red);
+  if(n.includes('1,25'))return s+bottle(35,22,30,66,'#3A1E14',C.queso,C.red);
+  if(n.includes('1,5'))return s+bottle(33,16,34,72,'#3A1E14',C.queso,C.red);
+  if(n.includes('agua'))return s+bottle(36,22,28,66,'#9FD8F5','#2A7FC1','#2A7FC1');
+  if(n==='te')return s+`<g transform="translate(22 40)"><path d="M0 4 H44 V26 Q44 44 22 44 Q0 44 0 26 Z" fill="#F7F1E6"/><path d="M44 10 Q58 10 56 22 Q54 32 42 30" stroke="#F7F1E6" stroke-width="5" fill="none"/><ellipse cx="22" cy="6" rx="20" ry="4" fill="#B0602A"/><path d="M30 6 V24" stroke="#ccc" stroke-width="1"/><rect x="25" y="24" width="10" height="8" fill="#FFCB1F"/></g>`;
+  if(n.includes('caf'))return s+`<g transform="translate(22 40)"><path d="M0 4 H44 V26 Q44 44 22 44 Q0 44 0 26 Z" fill="#F7F1E6"/><path d="M44 10 Q58 10 56 22 Q54 32 42 30" stroke="#F7F1E6" stroke-width="5" fill="none"/><ellipse cx="22" cy="6" rx="20" ry="4" fill="#4A2414"/><path d="M14 -4 q-4 -6 0 -12 M24 -4 q-4 -6 0 -12 M34 -4 q-4 -6 0 -12" stroke="#fff" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/></g>`;
+  return s+can(33,26,34,58,C.red,'#fff');
+}
+
+function pic(cat,name,d){
+  const label='Dibujo: '+name;
+  let b;
+  switch(cat){
+    case 'completos':case 'completosxl':b=dHotdog(d);break;
+    case 'as':case 'asxl':b=dHotdog(d,true);break;
+    case 'churrascos':b=dSandwich(d,true);break;
+    case 'hamburguesas':b=dBurger(d);break;
+    case 'handrolls':b=dHandroll();break;
+    case 'papas':b=/suprema|rocko|chorrillana/i.test(name)?dLoaded(d):dFries(/peque|chica/i.test(name)?'s':/famil|grande/i.test(name)?'l':'m');break;
+    case 'empanadas':b=/nugget/i.test(name)?dNuggets():/filetit/i.test(name)?dFiletitos():dEmpanadas();break;
+    case 'bebidas':b=dDrink(name,d);break;
+    default:return '';
+  }
+  return svg(esc(label),b);
+}
+
+document.getElementById('pgrid').innerHTML=PROMOS.map((p,i)=>p.opts
+  ?`<button type="button" class="pc flash pick" data-pi="${i}" aria-haspopup="dialog"><span class="q">${esc(p.q)}</span><span class="p">${p.p}</span><span class="w">${esc(p.w)}</span><span class="tap">Toca para elegir ›</span></button>`
+  :`<div class="pc${p.flash?' flash':''}"><span class="q">${esc(p.q)}</span><span class="p">${p.p}</span><span class="w">${esc(p.w)}</span></div>`).join('');
+
+/* Al tocar una Promo Flash se abre un panel para elegir la variedad */
+const sh=document.getElementById('sheet'),shb=document.getElementById('shbody');let shFrom=null;
+function openPick(i){
+  const p=PROMOS[i];shFrom=document.activeElement;
+  shb.innerHTML=`<div class="shq">${esc(p.q)}</div><h3 id="sht">${esc(p.ask)}</h3>
+    <div class="shopts">${p.opts.map(([n,d],k)=>`<button type="button" class="sho" data-k="${k}" aria-pressed="false"><b>${esc(n)}</b><span>${esc(d)}</span></button>`).join('')}</div>
+    <div class="shres" id="shres" aria-live="polite"><span class="mut">Elige una opción</span></div>
+    <div class="shbtns"><a class="shcall" id="shcall" href="tel:+56979628513" hidden>📞 Llamar para pedir</a><button type="button" class="shx" data-close>Cerrar</button></div>`;
+  shb.querySelector('.shopts').onclick=e=>{const b=e.target.closest('.sho');if(!b)return;
+    shb.querySelectorAll('.sho').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+    const [n]=p.opts[+b.dataset.k];
+    document.getElementById('shres').innerHTML=`<span class="ok">✓ Elegiste</span><b>${esc(p.base)} ${esc(n)} ${esc(p.plus)}</b><span class="shp">${esc(p.p)}</span>`;
+    document.getElementById('shcall').hidden=false;};
+  sh.hidden=false;document.body.style.overflow='hidden';
+  setTimeout(()=>{const f=shb.querySelector('.sho');if(f)f.focus()},30);
+}
+function closePick(){sh.hidden=true;document.body.style.overflow='';if(shFrom)shFrom.focus()}
+document.getElementById('pgrid').addEventListener('click',e=>{const b=e.target.closest('.pick');if(b)openPick(+b.dataset.pi)});
+sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-close]'))closePick()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden)closePick()});
+document.getElementById('menu').innerHTML=MENU.map(c=>`<section class="cat" id="${c.id}" aria-labelledby="${c.id}-t">
+  <div class="ch"><h2 id="${c.id}-t">${esc(c.t)}</h2>${c.badge?`<span class="badge">Promo ${c.badge}</span>`:''}</div>
+  ${c.note?`<div class="d" style="margin-bottom:4px">${esc(c.note)}</div>`:''}
+  <ul class="items">${c.items.map(([n,d,p,promo,inc,cmb])=>`<li class="pi"><div class="ph">${pic(c.id,n,d)}</div><div class="pb">
+    <div class="row${cmb?' wc':''}"><span class="n">${esc(n)}</span><span class="dots"></span>${cmb?`<span class="sola">(SIN COMBO)</span>`:''}<span class="pr">${money(p)}</span>${cmb?`<span class="cmb">Combo ${money(cmb[0])}</span>`:''}</div>
+    ${d?`<div class="d">${esc(d)}</div>`:''}
+    ${cmb?`<div class="cmbd">Combo: con ${esc(cmb[1])} + jugo Kapo o bebida Express</div>`:''}
+    ${inc?`<div><span class="inc">${esc(inc)} + jugo Kapo o bebida Express</span></div>`:''}
+    ${promo?`<div><span class="badge">${promo.startsWith('No')?esc(promo):'Promo '+esc(promo)}</span></div>`:''}
+  </div></li>`).join('')}</ul></section>`).join('');
+
+const nav=document.getElementById('nav');
+const targets=[{id:'promos',t:'Promos'},...MENU.map(c=>({id:c.id,t:c.t}))];
+nav.innerHTML=targets.map(x=>`<button type="button" id="nav-${x.id}" data-id="${x.id}">${esc(x.t)}</button>`).join('');
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.getElementById(b.dataset.id).scrollIntoView({block:'start'})});
+const setOn=id=>{nav.querySelectorAll('button').forEach(b=>{const on=b.dataset.id===id;b.classList.toggle('on',on);if(on)b.scrollIntoView({inline:'center',block:'nearest'})})};
+let cur='';
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.target.id!==cur){cur=e.target.id;setOn(cur)}})},{rootMargin:'-80px 0px -70% 0px'});
+targets.forEach(x=>io.observe(document.getElementById(x.id)));
+setOn('promos');
+</script>
+</body>
+</html>
